@@ -96,7 +96,7 @@ pytest -q
 
 ## AVC-01. Сборка, тесты и стенд RepairTrack (S08)
 
-- **Автор и личный вклад:** M2 — каркас CI, `Dockerfile`, Compose-стенд, локальная проверка; см. [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
+- **Автор и личный вклад:** M2 — каркас CI, `Dockerfile`, Compose-стенд, локальная проверка; M1 и M3 — независимое воспроизведение стенда (S09); см. [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 - **Объект до:** commit `df6e6fe`, рабочее дерево чистое (исходный код без CI и контейнера).
 - **Инструмент/версия:** Python 3.12 (CI и образ), pytest из `requirements.txt`, GitHub Actions `ubuntu-latest`, Docker 28.3.2 / Compose v2.39.1 (локальный стенд).
 - **Конфигурация/область:** `.github/workflows/ci.yml` (jobs `test` и `image`), `repairtrack/Dockerfile`, `repairtrack/docker-compose.yml`, `repairtrack/requirements.txt`; тесты `repairtrack/tests`.
@@ -113,9 +113,10 @@ pytest -q
   - `pytest -q` — `10 passed`;
   - `docker compose up --build` — образ собран, контейнер `repairtrack-api-1` в статусе `healthy`; seed создал 4 учебные записи (пароли в выводе замаскированы: `<masked>`), `/health` → `{"status":"ok"}`, анонимный `GET /orders/1` → `401`;
   - контейнер работает от пользователя `appuser`, база — в томе `/data/repairtrack.db` (45 056 байт);
-  - GitHub Actions, [run 48581024916](https://github.com/Griboedov99/RBPO/actions/runs/48581024916) на commit `ac72ebf`: job `test` (установка зависимостей, `compileall`, `pytest -q`) — `success`; job `image` (сборка образа и проверка `/health` в контейнере) — `success`.
+  - GitHub Actions, [run 48581024916](https://github.com/Griboedov99/RBPO/actions/runs/48581024916) на commit `ac72ebf`: job `test` (установка зависимостей, `compileall`, `pytest -q`) — `success`; job `image` (сборка образа и проверка `/health` в контейнере) — `success`;
+  - независимое повторение (M1 и M3, S09): по инструкции README выполнен `docker compose up --build`, контейнер `healthy`, `/health` → `{"status":"ok"}`.
 - **Rerun:** стенд — `docker compose up --build`; CI — тот же workflow при следующем push; состав файлов не менялся.
-- **Ограничения вывода и пересмотр:** подтверждён один прогон CI на Ubuntu и локальный контейнер в Docker 28.3.2; воспроизведение другим участником пока не выполнено. Действие: M1/M3 повторяет `docker compose up --build` — до S09. Пересмотр — при изменении workflow, образа или зависимостей.
+- **Ограничения вывода и пересмотр:** подтверждён один прогон CI на Ubuntu и локальный контейнер в Docker 28.3.2; стенд независимо воспроизведён M1 и M3, параметры их окружения не фиксировались. Пересмотр — при изменении workflow, образа или зависимостей.
 
 ## AVC-02. Статический анализ кода (S09)
 
