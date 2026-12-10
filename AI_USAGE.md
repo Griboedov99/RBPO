@@ -69,4 +69,4 @@
 - Использование ИИ: предложены команды запуска bandit 1.9.4, semgrep 1.189.0 (`p/python`) и gitleaks 8.30.1, черновик реестра находок и цепочек `AVC-02`/`AVC-03`; интерпретация сигналов `B101`/`B105` проверена M2
 - Что вошло в проект: `artifacts/s09/` (отчёты bandit, semgrep, gitleaks), `findings-repairtrack.md` (`F-01`, `F-02`, проверки без сигналов), цепочки `AVC-02`/`AVC-03` в `evidence-repairtrack.md`, раздел «Проверки безопасности» в README, ссылки в разделе 11 `PROJECT.md`
 - Проверка человеком: сверены области сканирования и версии инструментов; подтверждено, что в `app/` находок нет, `B101` — утверждения pytest, `B105` — намеренно неверные пароли негативных тестов; проверено, что отчёты gitleaks пустые и значения не выводились; повторный `pytest -q` — `10 passed`
-- Связанный результат: [findings-repairtrack.md](findings-repairtrack.md); [evidence-repairtrack.md](evidence-repairtrack.md); commit `4c198ec…` (артефакты)
+- Связанный результат: [findings-repairtrack.md](findings-repairtrack.md); [evidence-repairtrack.md](evidence-repairtrack.md); commits `4c198ec…` (артефакты), `619a2e2…` (документы)
