@@ -87,3 +87,21 @@ docker run --rm -p 8000:8000 -v repairtrack-data:/data repairtrack:local
 ```
 
 Контейнер работает от непривилегированного пользователя, база — в `/data`.
+
+## Проверки безопасности
+
+Статический анализ и поиск секретов для версии `183dd10`. Из каталога `repairtrack/`:
+
+```bash
+bandit -r app tests -f json -o ../artifacts/s09/bandit.json
+semgrep --config p/python . --json -o ../artifacts/s09/semgrep-all.json
+```
+
+Из корня репозитория:
+
+```bash
+gitleaks dir . --redact --report-format json --report-path artifacts/s09/gitleaks-files.json
+gitleaks detect --source . --log-opts="--all" --redact --report-format json --report-path artifacts/s09/gitleaks-history.json
+```
+
+Инструменты: bandit 1.9.4, semgrep 1.189.0 (`p/python`), gitleaks 8.30.1. По коду приложения находок нет; сигналы только в тестах (`B101`, `B105`) разобраны в реестре: [findings-repairtrack.md](../findings-repairtrack.md). Сырые отчёты — [artifacts/s09/](../artifacts/s09/), цепочки — [evidence-repairtrack.md](../evidence-repairtrack.md) (`AVC-02`, `AVC-03`).

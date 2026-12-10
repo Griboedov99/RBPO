@@ -61,3 +61,12 @@
 - Что вошло в проект: `.github/workflows/ci.yml`, `repairtrack/Dockerfile`, `repairtrack/docker-compose.yml`, `.dockerignore`, разделы README и паспорта о CI и стенде, цепочка `AVC-01`
 - Проверка человеком: проверены синтаксис Compose и YAML, выполнен `pytest -q` (`10 passed`), локально воспроизведена команда старта стенда (seed, `/health`, вход `200`); затем образ собран и контейнер запущен: `healthy`, `/health` → `{"status":"ok"}`, анонимный `GET /orders/1` → `401`, процесс от `appuser`, база в томе `/data`; GitHub Actions [run 48581024916](https://github.com/Griboedov99/RBPO/actions/runs/48581024916) на commit `ac72ebf` — `success` (jobs `test` и `image`)
 - Связанный результат: [evidence-repairtrack.md](evidence-repairtrack.md); commits `e8ebf5fc63cd90b5ef48be511ba1cf2be4237873` (конфигурация), `c9fe9bed8d701f02a2182be0d09074219361b319` (документ цепочки), `2d84d355f9116084918096643a52e1136ebb29e2` (подтверждение стенда), `b9f49773cc1e1501bb47f8c14a70d3b07014a1f7` (результат CI)
+
+## Статический анализ и поиск секретов (S09)
+
+- Участник: M2
+- Задача: прогнать SAST и поиск секретов по проекту, сохранить первичные артефакты, обосновать существенные сигналы в реестре находок и повторить проверки
+- Использование ИИ: предложены команды запуска bandit 1.9.4, semgrep 1.189.0 (`p/python`) и gitleaks 8.30.1, черновик реестра находок и цепочек `AVC-02`/`AVC-03`; интерпретация сигналов `B101`/`B105` проверена M2
+- Что вошло в проект: `artifacts/s09/` (отчёты bandit, semgrep, gitleaks), `findings-repairtrack.md` (`F-01`, `F-02`, проверки без сигналов), цепочки `AVC-02`/`AVC-03` в `evidence-repairtrack.md`, раздел «Проверки безопасности» в README, ссылки в разделе 11 `PROJECT.md`
+- Проверка человеком: сверены области сканирования и версии инструментов; подтверждено, что в `app/` находок нет, `B101` — утверждения pytest, `B105` — намеренно неверные пароли негативных тестов; проверено, что отчёты gitleaks пустые и значения не выводились; повторный `pytest -q` — `10 passed`
+- Связанный результат: [findings-repairtrack.md](findings-repairtrack.md); [evidence-repairtrack.md](evidence-repairtrack.md); commit `4c198ec…` (артефакты)

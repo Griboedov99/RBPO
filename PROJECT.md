@@ -198,4 +198,6 @@ pytest
 - Использование ИИ: [AI_USAGE.md](AI_USAGE.md).
 - Проектные решения безопасности (D-*): [security-design-decisions-repairtrack.md](security-design-decisions-repairtrack.md).
 - Свидетельства и цепочки исправления (S06+): [evidence-repairtrack.md](evidence-repairtrack.md).
+- Реестр находок и решений (S09+): [findings-repairtrack.md](findings-repairtrack.md).
+- Сырые артефакты автоматизированных проверок: [artifacts/s09/](artifacts/s09/).
 
