@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/Griboedov99/RBPO/actions/workflows/ci.yml/badge.svg)
 
-Учёт техники на ремонте — серверное API сервисного центра. Описание продукта: [PROJECT.md](PROJECT.md).
+Учёт техники на ремонте — серверное API сервисного центра. Описание продукта: [PROJECT.md](../PROJECT.md).
 
 ## Что реализовано сейчас
 
