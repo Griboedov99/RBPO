@@ -1,5 +1,7 @@
 # RepairTrack
 
+![CI](https://github.com/Griboedov99/RBPO/actions/workflows/ci.yml/badge.svg)
+
 Учёт техники на ремонте — серверное API сервисного центра. Описание продукта: [PROJECT.md](PROJECT.md).
 
 ## Что реализовано сейчас
@@ -62,3 +64,26 @@ pytest
 ```
 
 Ожидаемый результат: все тесты проходят (`10 passed`).
+
+## CI
+
+GitHub Actions (`.github/workflows/ci.yml`) на каждый push в `main` и pull request устанавливает зависимости, компилирует `app`, запускает `pytest -q`, затем собирает образ и проверяет `/health` в контейнере.
+
+## Контейнер и стенд
+
+Из каталога `repairtrack/`:
+
+```bash
+docker compose up --build
+```
+
+Стенд доступен на <http://127.0.0.1:8000>. Учебные учётные записи создаются при старте, пароли печатаются один раз: `docker compose logs api`. База хранится в томе `repairtrack-data`, `docker compose down -v` сбрасывает стенд вместе с данными.
+
+Без Compose:
+
+```bash
+docker build -t repairtrack:local .
+docker run --rm -p 8000:8000 -v repairtrack-data:/data repairtrack:local
+```
+
+Контейнер работает от непривилегированного пользователя, база — в `/data`.

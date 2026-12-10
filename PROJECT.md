@@ -188,6 +188,8 @@ pytest
 
 Ожидаемый результат: все тесты проходят (`10 passed`).
 
+Контейнер и стенд: `docker compose up --build` в каталоге `repairtrack/`; подробности и CI — в [README](repairtrack/README.md).
+
 ## 11. Артефакты курса
 
 - Требования безопасности (`SR-*`): [security-requirements-repairtrack.md](security-requirements-repairtrack.md) — предварительный набор для S02, дорабатывается к S03.
