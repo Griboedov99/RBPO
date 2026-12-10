@@ -3,7 +3,8 @@
 import enum
 from datetime import datetime, timezone
 
-from sqlalchemy import DateTime, Enum, ForeignKey, Integer, String, Text
+from sqlalchemy import DDL, DateTime, Enum, ForeignKey, Integer, String, Text, event
+from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
@@ -63,3 +64,39 @@ class StatusEvent(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     order: Mapped[RepairOrder] = relationship(back_populates="events")
+
+
+# Append-only журнал на уровне схемы SQLite (SR-06, D-03). Триггеры запрещают
+# изменение и удаление записей; через API журнал только пополняется.
+_APPEND_ONLY_TRIGGERS = (
+    """
+    CREATE TRIGGER IF NOT EXISTS status_events_no_update
+    BEFORE UPDATE ON status_events
+    BEGIN
+        SELECT RAISE(ABORT, 'status_events is append-only');
+    END
+    """,
+    """
+    CREATE TRIGGER IF NOT EXISTS status_events_no_delete
+    BEFORE DELETE ON status_events
+    BEGIN
+        SELECT RAISE(ABORT, 'status_events is append-only');
+    END
+    """,
+)
+
+for _statement in _APPEND_ONLY_TRIGGERS:
+    event.listen(
+        StatusEvent.__table__,
+        "after_create",
+        DDL(_statement).execute_if(dialect="sqlite"),
+    )
+
+
+def ensure_append_only(engine: Engine) -> None:
+    """Создаёт триггеры append-only в уже существующей базе SQLite."""
+    if engine.dialect.name != "sqlite":
+        return
+    with engine.begin() as connection:
+        for statement in _APPEND_ONLY_TRIGGERS:
+            connection.exec_driver_sql(statement)

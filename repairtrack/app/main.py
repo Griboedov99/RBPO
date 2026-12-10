@@ -10,13 +10,14 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db import Base, engine, get_db
-from app.models import OrderStatus, RepairOrder, StatusEvent
+from app.models import OrderStatus, RepairOrder, StatusEvent, ensure_append_only
 from app.schemas import OrderCreate, OrderCreated, OrderOut, PublicStatusOut, PublicStatusQuery
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     Base.metadata.create_all(bind=engine)
+    ensure_append_only(engine)
     yield
 
 

@@ -1,3 +1,10 @@
+import pytest
+from sqlalchemy import delete, select, update
+from sqlalchemy.exc import IntegrityError
+
+from app.models import OrderStatus, StatusEvent
+
+
 def test_health(client):
     response = client.get("/health")
     assert response.status_code == 200
@@ -53,3 +60,22 @@ def test_public_status_same_refusal_for_wrong_code_and_unknown_receipt(client, o
     )
     assert wrong_code.status_code == unknown_receipt.status_code == 404
     assert wrong_code.json() == unknown_receipt.json()
+
+
+def test_status_journal_is_append_only(client, db_session, order_payload):
+    """SR-06, D-03: записи журнала нельзя изменить или удалить даже в хранилище."""
+    created = client.post("/orders", json=order_payload)
+    assert created.status_code == 201
+
+    with pytest.raises(IntegrityError, match="append-only"):
+        db_session.execute(update(StatusEvent).values(new_status=OrderStatus.ISSUED))
+        db_session.commit()
+    db_session.rollback()
+
+    with pytest.raises(IntegrityError, match="append-only"):
+        db_session.execute(delete(StatusEvent))
+        db_session.commit()
+    db_session.rollback()
+
+    events = db_session.scalars(select(StatusEvent)).all()
+    assert [event.new_status for event in events] == [OrderStatus.ACCEPTED]

@@ -9,12 +9,19 @@ from app.main import app
 
 
 @pytest.fixture()
-def client():
-    """Клиент API с отдельной базой в памяти для каждого теста."""
-    engine = create_engine(
+def engine():
+    """Отдельная база SQLite в памяти для каждого теста."""
+    test_engine = create_engine(
         "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
     )
-    Base.metadata.create_all(bind=engine)
+    Base.metadata.create_all(bind=test_engine)
+    yield test_engine
+    test_engine.dispose()
+
+
+@pytest.fixture()
+def client(engine):
+    """Клиент API, работающий с базой из фикстуры ``engine``."""
     TestingSession = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 
     def override_get_db():
@@ -28,6 +35,15 @@ def client():
     with TestClient(app) as c:
         yield c
     app.dependency_overrides.clear()
+
+
+@pytest.fixture()
+def db_session(engine):
+    """Прямой доступ к той же базе для проверок на уровне хранилища."""
+    Session = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
+    session = Session()
+    yield session
+    session.close()
 
 
 @pytest.fixture()
