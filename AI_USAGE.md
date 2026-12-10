@@ -60,4 +60,4 @@
 - Использование ИИ: предложены черновики workflow, Dockerfile, Compose-файла и текста цепочки `AVC-01`
 - Что вошло в проект: `.github/workflows/ci.yml`, `repairtrack/Dockerfile`, `repairtrack/docker-compose.yml`, `.dockerignore`, разделы README и паспорта о CI и стенде, цепочка `AVC-01`
 - Проверка человеком: проверены синтаксис Compose и YAML, выполнен `pytest -q` (`10 passed`), локально воспроизведена команда старта стенда (seed, `/health`, вход `200`); отдельно зафиксировано, что демон Docker в среде M2 недоступен, поэтому сборка образа и CI не объявлены выполненными
-- Связанный результат: [evidence-repairtrack.md](evidence-repairtrack.md); commit `e8ebf5fc63cd90b5ef48be511ba1cf2be4237873`
+- Связанный результат: [evidence-repairtrack.md](evidence-repairtrack.md); commits `e8ebf5fc63cd90b5ef48be511ba1cf2be4237873` (конфигурация), `c9fe9bed8d701f02a2182be0d09074219361b319` (документ цепочки)
