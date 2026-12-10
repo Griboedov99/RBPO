@@ -4,7 +4,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.models import OrderStatus
+from app.models import EmployeeRole, OrderStatus
 
 
 class OrderCreate(BaseModel):
@@ -27,6 +27,30 @@ class OrderCreated(BaseModel):
     receipt_number: str
     retrieval_code: str
     status: OrderStatus
+
+
+class LoginRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    username: str = Field(min_length=1, max_length=100)
+    password: str = Field(min_length=1, max_length=200)
+
+
+class LoginResponse(BaseModel):
+    token: str
+    role: EmployeeRole
+    expires_at: datetime
+
+
+class AssignRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    engineer_id: int = Field(gt=0)
+
+
+class AssignmentOut(BaseModel):
+    order_id: int
+    engineer_id: int
 
 
 class StatusEventOut(BaseModel):
@@ -54,6 +78,7 @@ class OrderOut(BaseModel):
     condition_notes: str
     status: OrderStatus
     total_cost: int | None
+    assigned_engineer_id: int | None
     created_at: datetime
     events: list[StatusEventOut]
 

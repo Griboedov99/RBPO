@@ -3,7 +3,7 @@
 import enum
 from datetime import datetime, timezone
 
-from sqlalchemy import DDL, DateTime, Enum, ForeignKey, Integer, String, Text, event
+from sqlalchemy import Boolean, DDL, DateTime, Enum, ForeignKey, Integer, String, Text, event
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -22,6 +22,26 @@ class OrderStatus(str, enum.Enum):
     ISSUED = "issued"              # выдан
 
 
+class EmployeeRole(str, enum.Enum):
+    RECEPTIONIST = "receptionist"  # приёмщик
+    ENGINEER = "engineer"          # инженер
+    MANAGER = "manager"            # руководитель
+
+
+class Employee(Base):
+    """Учётная запись сотрудника (D-01, D-04)."""
+
+    __tablename__ = "employees"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    username: Mapped[str] = mapped_column(String(100), unique=True, index=True)
+    # Хранится только Argon2id-хеш, исходный пароль не сохраняется (D-04).
+    password_hash: Mapped[str] = mapped_column(String(255))
+    role: Mapped[EmployeeRole] = mapped_column(Enum(EmployeeRole, native_enum=False))
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class RepairOrder(Base):
     __tablename__ = "repair_orders"
 
@@ -38,6 +58,11 @@ class RepairOrder(Base):
     problem_description: Mapped[str] = mapped_column(Text)
     accessories: Mapped[str] = mapped_column(Text, default="")
     condition_notes: Mapped[str] = mapped_column(Text, default="")
+
+    # Инженер, которому назначен заказ. Назначает руководитель (D-01).
+    assigned_engineer_id: Mapped[int | None] = mapped_column(
+        ForeignKey("employees.id"), nullable=True, index=True
+    )
 
     status: Mapped[OrderStatus] = mapped_column(
         Enum(OrderStatus, native_enum=False), default=OrderStatus.ACCEPTED
@@ -64,6 +89,20 @@ class StatusEvent(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     order: Mapped[RepairOrder] = relationship(back_populates="events")
+
+
+class EmployeeSession(Base):
+    """Серверная сессия сотрудника: в базе только хеш токена (D-01)."""
+
+    __tablename__ = "employee_sessions"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    employee_id: Mapped[int] = mapped_column(ForeignKey("employees.id"), index=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    # Unix-время истечения: SQLite не хранит часовой пояс, поэтому секунды.
+    expires_at: Mapped[int] = mapped_column(Integer)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
 # Append-only журнал на уровне схемы SQLite (SR-06, D-03). Триггеры запрещают
