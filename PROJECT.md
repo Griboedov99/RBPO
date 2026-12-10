@@ -181,7 +181,7 @@ curl http://127.0.0.1:8000/health
 pytest
 ```
 
-Ожидаемый результат: все тесты проходят (`5 passed`).
+Ожидаемый результат: все тесты проходят (`6 passed`).
 
 ## 11. Артефакты курса
 
@@ -190,4 +190,5 @@ pytest
 - Вклад участников: [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 - Использование ИИ: [AI_USAGE.md](AI_USAGE.md).
 - Проектные решения безопасности (D-*): [security-design-decisions-repairtrack.md](security-design-decisions-repairtrack.md).
+- Свидетельства и цепочки исправления (S06+): [evidence-repairtrack.md](evidence-repairtrack.md).
 
