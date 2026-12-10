@@ -42,4 +42,4 @@
 - Использование ИИ: предложен черновик SQLite-триггеров, фикстур `engine`/`db_session` и негативного теста
 - Что вошло в проект: триггеры `status_events_no_update`/`status_events_no_delete`, функция `ensure_append_only` и её вызов при старте, тест `test_status_journal_is_append_only`, цепочка в `evidence-repairtrack.md`
 - Проверка человеком: негативный тест запущен на исходном коде и падал (`DID NOT RAISE IntegrityError`), после исправления проходит; выполнен полный прогон `pytest -q` (`6 passed`) и проверка на существующей файловой базе; сверены `SR-06`, `D-03` п. 5 и `T-06`
-- Связанный результат: [evidence-repairtrack.md](evidence-repairtrack.md); commit `74b0414cfb7bcc14d9a0e22027f84a6ba30d5e2d`
+- Связанный результат: [evidence-repairtrack.md](evidence-repairtrack.md); commits `74b0414cfb7bcc14d9a0e22027f84a6ba30d5e2d` (исправление), `5a24e54abb0c4a1fbad56e47b29a4ef471fc90cd` (документ цепочки)
