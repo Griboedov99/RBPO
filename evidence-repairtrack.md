@@ -2,7 +2,7 @@
 
 Файл накапливает цепочки исправления дефектов и подтверждения свойств безопасности по форме `defect-evidence-chain.md`. Ссылка из [PROJECT.md](PROJECT.md). Связанные материалы: требования [security-requirements-repairtrack.md](security-requirements-repairtrack.md), угрозы [threat-model-repairtrack.md](threat-model-repairtrack.md), решения [security-design-decisions-repairtrack.md](security-design-decisions-repairtrack.md).
 
-Версия цепочки `C-01` зафиксирована коммитом `5a24e54`, цепочки `C-02` — коммитом `5583269`, цепочки `AVC-01` — коммитами `c9fe9be` и `2d84d35`.
+Версия цепочки `C-01` зафиксирована коммитом `5a24e54`, цепочки `C-02` — коммитом `5583269`, цепочки `AVC-01` — коммитами `c9fe9be`, `2d84d35` и `b9f4977`.
 
 ## C-01. Журнал статусов append-only (S06)
 
