@@ -1,0 +1,7 @@
+3.46.1
+	linux-vdso.so.1 (0x0000f040cce5b000)
+	libsqlite3.so.0 => /lib/aarch64-linux-gnu/libsqlite3.so.0 (0x0000f040ccc30000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f040cca70000)
+	/lib/ld-linux-aarch64.so.1 (0x0000f040cce10000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000f040cc9c0000)
+libsqlite3-0:arm64	3.46.1-7+deb13u2

@@ -1,0 +1,24 @@
+{"actor": "anonymous", "method": "GET", "path": "/health", "expected": 200, "actual": 200}
+{"actor": "anonymous", "method": "POST", "path": "/auth/login", "expected": 401, "actual": 401}
+{"actor": "anonymous", "method": "POST", "path": "/auth/login", "expected": 200, "actual": 200}
+{"actor": "anonymous", "method": "POST", "path": "/auth/login", "expected": 200, "actual": 200}
+{"actor": "anonymous", "method": "POST", "path": "/auth/login", "expected": 200, "actual": 200}
+{"actor": "anonymous", "method": "POST", "path": "/auth/login", "expected": 200, "actual": 200}
+{"actor": "anonymous", "method": "POST", "path": "/orders", "expected": 401, "actual": 401}
+{"actor": "manager", "method": "POST", "path": "/orders", "expected": 403, "actual": 403}
+{"actor": "reception", "method": "POST", "path": "/orders", "expected": 422, "actual": 422}
+{"actor": "reception", "method": "POST", "path": "/orders", "expected": 201, "actual": 201}
+{"actor": "anonymous", "method": "GET", "path": "/orders/1", "expected": 401, "actual": 401}
+{"actor": "reception", "method": "POST", "path": "/orders/1/assign", "expected": 403, "actual": 403}
+{"actor": "manager", "method": "GET", "path": "/orders/1", "expected": 200, "actual": 200}
+{"actor": "engineer1", "method": "GET", "path": "/orders/1", "expected": 404, "actual": 404}
+{"actor": "manager", "method": "POST", "path": "/orders/1/assign", "expected": 200, "actual": 200}
+{"actor": "engineer1", "method": "GET", "path": "/orders/1", "expected": 200, "actual": 200}
+{"actor": "engineer2", "method": "GET", "path": "/orders/1", "expected": 404, "actual": 404}
+{"actor": "manager", "method": "POST", "path": "/orders/1/assign", "expected": 200, "actual": 200}
+{"actor": "engineer2", "method": "GET", "path": "/orders/1", "expected": 200, "actual": 200}
+{"actor": "engineer1", "method": "GET", "path": "/orders/1", "expected": 404, "actual": 404}
+{"actor": "anonymous", "method": "POST", "path": "/public/status", "expected": 200, "actual": 200}
+{"actor": "anonymous", "method": "POST", "path": "/public/status", "expected": 404, "actual": 404}
+{"actor": "anonymous", "method": "POST", "path": "/public/status", "expected": 404, "actual": 404}
+{"result": "PASS", "checks": ["assignment revocation", "denied write unchanged", "public allowlist", "equal denial bodies"]}

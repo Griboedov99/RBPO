@@ -1,0 +1,4 @@
+237fb172a21058f2649a9ef4a6381e314d4d34eb
+Thu Dec 10 18:34:27 UTC 2026
+sha256:216eb3437da5eaf4bcd5587f8c802f213d3efda8f689608437d7c505bdb6dadd linux/arm64 user=appuser
+Python 3.12.15
