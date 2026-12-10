@@ -1,0 +1,461 @@
+Run started:2026-12-10 15:49:29.535960+00:00
+
+Test results:
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/conftest.py:90:8
+89	        )
+90	        assert response.status_code == 200, response.text
+91	        return {"Authorization": f"Bearer {response.json()['token']}"}
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:10:4
+9	    response = client.get("/health")
+10	    assert response.status_code == 200
+11	    assert response.json() == {"status": "ok"}
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:11:4
+10	    assert response.status_code == 200
+11	    assert response.json() == {"status": "ok"}
+12	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:16:4
+15	    created = client.post("/orders", json=order_payload, headers=reception_headers)
+16	    assert created.status_code == 201
+17	    body = created.json()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:18:4
+17	    body = created.json()
+18	    assert body["receipt_number"] == "RT-000001"
+19	    assert body["status"] == "accepted"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:19:4
+18	    assert body["receipt_number"] == "RT-000001"
+19	    assert body["status"] == "accepted"
+20	    assert len(body["retrieval_code"]) >= 20
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:20:4
+19	    assert body["status"] == "accepted"
+20	    assert len(body["retrieval_code"]) >= 20
+21	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:23:4
+22	    order = client.get(f"/orders/{body['id']}", headers=reception_headers).json()
+23	    assert order["serial_number"] == order_payload["serial_number"]
+24	    assert order["accessories"] == order_payload["accessories"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:24:4
+23	    assert order["serial_number"] == order_payload["serial_number"]
+24	    assert order["accessories"] == order_payload["accessories"]
+25	    assert order["assigned_engineer_id"] is None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:25:4
+24	    assert order["accessories"] == order_payload["accessories"]
+25	    assert order["assigned_engineer_id"] is None
+26	    assert [e["new_status"] for e in order["events"]] == ["accepted"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:26:4
+25	    assert order["assigned_engineer_id"] is None
+26	    assert [e["new_status"] for e in order["events"]] == ["accepted"]
+27	    # Код получения и его хеш не возвращаются в карточке заказа.
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:28:4
+27	    # Код получения и его хеш не возвращаются в карточке заказа.
+28	    assert "retrieval_code" not in order
+29	    assert "retrieval_code_hash" not in order
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:29:4
+28	    assert "retrieval_code" not in order
+29	    assert "retrieval_code_hash" not in order
+30	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:35:4
+34	    response = client.post("/orders", json=order_payload, headers=reception_headers)
+35	    assert response.status_code == 422
+36	    assert client.get("/orders/1", headers=reception_headers).status_code == 404
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:36:4
+35	    assert response.status_code == 422
+36	    assert client.get("/orders/1", headers=reception_headers).status_code == 404
+37	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:48:4
+47	    )
+48	    assert response.status_code == 200
+49	    assert response.json() == {"status": "accepted", "total_cost": None}
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:49:4
+48	    assert response.status_code == 200
+49	    assert response.json() == {"status": "accepted", "total_cost": None}
+50	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:64:4
+63	    )
+64	    assert wrong_code.status_code == unknown_receipt.status_code == 404
+65	    assert wrong_code.json() == unknown_receipt.json()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:65:4
+64	    assert wrong_code.status_code == unknown_receipt.status_code == 404
+65	    assert wrong_code.json() == unknown_receipt.json()
+66	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:73:4
+72	    created = client.post("/orders", json=order_payload, headers=reception_headers)
+73	    assert created.status_code == 201
+74	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:86:4
+85	    events = db_session.scalars(select(StatusEvent)).all()
+86	    assert [event.new_status for event in events] == [OrderStatus.ACCEPTED]
+87	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:102:4
+101	    )
+102	    assert [response.status_code for response in anonymous] == [401, 401, 401]
+103	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:107:4
+106	    )
+107	    assert bad_token.status_code == 401
+108	    # Состояние не изменилось: заказ по-прежнему один и без назначения.
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:110:4
+109	    card = client.get(f"/orders/{order_id}", headers=reception_headers).json()
+110	    assert card["assigned_engineer_id"] is None
+111	    assert client.get("/orders/2", headers=reception_headers).status_code == 404
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:111:4
+110	    assert card["assigned_engineer_id"] is None
+111	    assert client.get("/orders/2", headers=reception_headers).status_code == 404
+112	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'whatever'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: tests/test_api.py:117:51
+116	    unknown = client.post(
+117	        "/auth/login", json={"username": "nobody", "password": "whatever"}
+118	    )
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'wrong-password'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: tests/test_api.py:121:39
+120	        "/auth/login",
+121	        json={"username": "reception", "password": "wrong-password"},
+122	    )
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:123:4
+122	    )
+123	    assert unknown.status_code == wrong.status_code == 401
+124	    assert unknown.json() == wrong.json()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:124:4
+123	    assert unknown.status_code == wrong.status_code == 401
+124	    assert unknown.json() == wrong.json()
+125	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:143:4
+142	    )
+143	    assert assigned.status_code == 200
+144	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:146:4
+145	    own = client.get(f"/orders/{first['id']}", headers=engineer1)
+146	    assert own.status_code == 200
+147	    assert own.json()["assigned_engineer_id"] == accounts["engineer1"]["id"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:147:4
+146	    assert own.status_code == 200
+147	    assert own.json()["assigned_engineer_id"] == accounts["engineer1"]["id"]
+148	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:151:4
+150	    unassigned = client.get(f"/orders/{second['id']}", headers=engineer1)
+151	    assert foreign.status_code == unassigned.status_code == 404
+152	    # Единый ответ не раскрывает существование чужого заказа.
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:153:4
+152	    # Единый ответ не раскрывает существование чужого заказа.
+153	    assert foreign.json() == unassigned.json()
+154	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:156:4
+155	    # Приёмщик и руководитель видят оба заказа.
+156	    assert client.get(f"/orders/{second['id']}", headers=reception_headers).status_code == 200
+157	    assert client.get(f"/orders/{second['id']}", headers=manager).status_code == 200
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:157:4
+156	    assert client.get(f"/orders/{second['id']}", headers=reception_headers).status_code == 200
+157	    assert client.get(f"/orders/{second['id']}", headers=manager).status_code == 200
+158	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:168:4
+167	
+168	    assert client.post("/orders", json=order_payload, headers=engineer).status_code == 403
+169	    assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:169:4
+168	    assert client.post("/orders", json=order_payload, headers=engineer).status_code == 403
+169	    assert (
+170	        client.post(
+171	            f"/orders/{order['id']}/assign",
+172	            json={"engineer_id": accounts["engineer1"]["id"]},
+173	            headers=reception_headers,
+174	        ).status_code
+175	        == 403
+176	    )
+177	    assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:177:4
+176	    )
+177	    assert (
+178	        client.post(
+179	            f"/orders/{order['id']}/assign",
+180	            json={"engineer_id": accounts["engineer1"]["id"]},
+181	            headers=engineer,
+182	        ).status_code
+183	        == 403
+184	    )
+185	    assert (
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:185:4
+184	    )
+185	    assert (
+186	        client.post(
+187	            f"/orders/{order['id']}/assign",
+188	            json={"engineer_id": accounts["reception"]["id"]},
+189	            headers=manager,
+190	        ).status_code
+191	        == 400
+192	    )
+193	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:195:4
+194	    card = client.get(f"/orders/{order['id']}", headers=manager).json()
+195	    assert card["assigned_engineer_id"] is None
+196	    assert client.get("/orders/2", headers=reception_headers).status_code == 404
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: tests/test_api.py:196:4
+195	    assert card["assigned_engineer_id"] is None
+196	    assert client.get("/orders/2", headers=reception_headers).status_code == 404
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 684
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 42
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 2
+		High: 40
+Files skipped (0):
