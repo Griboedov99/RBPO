@@ -8,6 +8,9 @@
 | Публичный репозиторий и история | Создан командный репозиторий, внесены проектные материалы, фиксированы ссылки на результаты | commit [224c554](https://github.com/Griboedov99/RBPO/commit/224c554) |
 | Совместная проверка требований S02 | Для цепочки C-02 сверены роли и запреты набора `SR-*` с паспортом при обсуждении набора | [security-requirements-repairtrack.md](security-requirements-repairtrack.md); commit [200ebc7cb1ccc087f57b907fb42e2b75888f0983](https://github.com/Griboedov99/RBPO/commit/200ebc7cb1ccc087f57b907fb42e2b75888f0983) |
 | Независимое воспроизведение контейнерного стенда (S08, S09) | По инструкции README выполнен `docker compose up --build`; контейнер `healthy`, `/health` → `{"status":"ok"}` | [evidence-repairtrack.md](evidence-repairtrack.md) (`AVC-01`); commit [47daeab](https://github.com/Griboedov99/RBPO/commit/47daeab) |
+| Состав зависимостей и образа (S11) | Отвечал за комплект S11 по кандидату RepairTrack. | [SBOM](artifacts/ek3/sbom.cdx.json), [SCA](artifacts/ek3/sca.json), [скан образа](artifacts/ek3/image.json) |
+| Проверка API (S12) | Отвечал за результат S12. При локальном запуске просмотрел журнал Compose с ответами 200 на `GET /health`. | [Настройка healthcheck](repairtrack/docker-compose.yml), [HTTP-отчёт кандидата](artifacts/ek3/dast.jsonl) |
+| Решение о выпуске (S13) | Отвечал за комплект S13 и указал на расхождение журналов с шаблонами курса. | [Индекс ЕК3](EK3.md), [решение](release-decision.md), [журнал ИИ](AI_USAGE.md) |
 
 ## M2
 
