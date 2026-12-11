@@ -3,7 +3,7 @@ services:
     build: .
     image: repairtrack:local
     ports:
-      - "8000:8000"
+      - "127.0.0.1:${REPAIRTRACK_PORT:-8000}:8000"
     environment:
       REPAIRTRACK_DATABASE_URL: sqlite:////data/repairtrack.db
       REPAIRTRACK_SEED_PASSWORD: ${REPAIRTRACK_SEED_PASSWORD:-}
